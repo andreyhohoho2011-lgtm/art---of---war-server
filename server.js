@@ -113,8 +113,7 @@ wss.on("connection", (ws, req) => {
       broadcast(room, { type: "start", mapId: m.mapId, modeId: m.modeId, seed: m.seed });
     }
   });
-
-  ws.on("close", () => {
+ws.on("close", () => {
     const r = rooms.get(roomId);
     if (!r) return;
     r.players.delete(id);
